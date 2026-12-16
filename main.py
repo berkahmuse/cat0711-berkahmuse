@@ -33,8 +33,13 @@ def validate(line: str) -> str:
     return line
 
 
+def entry_text() -> str:
+    """Compose then validate, so main() only handles the file write."""
+    return validate(compose_report())
+
+
 def main() -> None:
-    line = validate(compose_report())
+    line = entry_text()
     out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(line + "\n", encoding="utf-8")
